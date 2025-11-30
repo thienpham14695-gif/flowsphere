@@ -1,0 +1,41 @@
+**/node_modules/
+
+# Turbo
+/.turbo
+
+# Build outputs chung
+/dist
+/build
+/.next
+/out
+
+# Specific cho apps (nếu cần chi tiết hơn)
+apps/web/.next/
+apps/web/out/
+apps/web/.env.local
+apps/api/dist/
+apps/api/test/
+apps/api/*.log
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE and editors
+/.vscode
+/.idea
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+*.pem
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+.vercel
