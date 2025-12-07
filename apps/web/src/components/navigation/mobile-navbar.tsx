@@ -49,7 +49,7 @@ const MobileNavbar = () => {
             <div className="flex items-center justify-evenly w-full space-x-2">
               {isSignedIn ? (
                 <Link
-                  href="/dashboard"
+                  href="/app"
                   className={buttonVariants({
                     variant: "outline",
                     className: "w-full",

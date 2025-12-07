@@ -1,0 +1,14 @@
+{
+  "name": "@acme/prisma",
+  "version": "1.0.0",
+  "private": true,
+  "main": "generated/index.js",
+  "types": "generated/index.d.ts",
+  "scripts": {
+    "generate": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.0.1",
+    "prisma": "^7.0.1"
+  }
+}

@@ -1,6 +1,4 @@
-export const HELLO_SHARED = "hello from shared package";
-
-export interface UserDTO {
-  id: string;
-  email: string;
-}
+export * from "./auth/me.dto";
+export * from "./auth/onboarding.dto";
+export * from "./workspace/workspace.dto";
+export * from "./workspace/workspace.enum";

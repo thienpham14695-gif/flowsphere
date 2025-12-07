@@ -1,4 +1,5 @@
-import { Icons, SignInForm } from "@/components";
+import { Icons } from "@/components";
+import { SignInForm } from "@/modules/auth";
 import Link from "next/link";
 
 const SignInPage = () => {

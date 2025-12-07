@@ -23,7 +23,6 @@ import { ArrowRightIcon, CreditCardIcon, StarIcon } from "lucide-react";
 import Image from "next/image";
 import { currentUser } from "@clerk/nextjs/server";
 import { AuroraText } from "@/components/ui/aurora-text";
-import { RainbowButton } from "@/components/ui/rainbow-button";
 import Link from "next/link";
 
 const HomePage = async () => {
@@ -58,7 +57,7 @@ const HomePage = async () => {
               </span>
             </p>
             <div className="flex items-center justify-center whitespace-nowrap gap-4 z-50">
-              <Link href={user ? "/dashboard" : "/auth/sign-in"}>
+              <Link href={user ? "/app" : "/auth/sign-in"}>
                 <Button>
                   Start creating for free
                   <ArrowRightIcon className="w-4 h-4 ml-2" />

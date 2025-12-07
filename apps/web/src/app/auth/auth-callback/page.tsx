@@ -17,9 +17,11 @@ const AuthCallbackPage = () => {
 
   useEffect(() => {
     if (!loaded) return;
+
     (async () => {
       try {
-        const redirectUrl = searchParams.get("redirect_url") ?? "/onboarding";
+        const redirectUrl = searchParams.get("redirect_url") ?? "/app";
+
         await handleRedirectCallback({
           redirectUrl,
         });

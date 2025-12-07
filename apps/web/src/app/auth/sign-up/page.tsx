@@ -1,4 +1,6 @@
-import { Icons, SignUpForm } from "@/components";
+import { Icons } from "@/components";
+import { SignUpForm } from "@/modules/auth";
+
 import Link from "next/link";
 
 const SignUpPage = () => {
