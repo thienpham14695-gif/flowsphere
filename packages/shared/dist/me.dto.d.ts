@@ -31,6 +31,6 @@ export declare const MeResponseSchema: z.ZodObject<{
     }, z.core.$strip>>;
     hasCompletedOnboarding: z.ZodBoolean;
     activeWorkspaceId: z.ZodNullable<z.ZodString>;
-    activeWorkspaceSlug: z.ZodString;
+    activeWorkspaceSlug: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type MeResponseDto = z.infer<typeof MeResponseSchema>;

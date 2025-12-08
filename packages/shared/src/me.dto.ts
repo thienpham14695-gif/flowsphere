@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { WorkspaceSummarySchema } from "../workspace/workspace.dto";
+import { WorkspaceSummaryResponseSchema } from "./workspace.dto";
 
 export const UserSummarySchema = z.object({
   id: z.string(),
@@ -14,10 +14,10 @@ export type UserSummaryDto = z.infer<typeof UserSummarySchema>;
 
 export const MeResponseSchema = z.object({
   user: UserSummarySchema,
-  workspaces: z.array(WorkspaceSummarySchema),
+  workspaces: z.array(WorkspaceSummaryResponseSchema),
   hasCompletedOnboarding: z.boolean(),
   activeWorkspaceId: z.string().nullable(),
-  activeWorkspaceSlug: z.string(),
+  activeWorkspaceSlug: z.string().nullable(),
 });
 
 export type MeResponseDto = z.infer<typeof MeResponseSchema>;

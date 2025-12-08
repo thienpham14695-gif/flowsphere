@@ -1,43 +1,43 @@
+// transform-response.interceptor.ts
 import { CallHandler, ExecutionContext, Injectable, Logger, NestInterceptor } from "@nestjs/common";
-import { map, Observable, tap } from "rxjs";
-import { Request } from "express";
+import { Observable, map, tap } from "rxjs";
+import { Request, Response } from "express";
+import { ApiResponse, ApiSuccessResponse } from "@acme/shared";
 
-interface ApiResponse<T> {
-  success: boolean;
-  data: T;
-  path: string;
-  timestamp: string;
+function isApiResponse<T>(value: unknown): value is ApiResponse<T> {
+  if (!value || typeof value !== "object") return false;
+  const v = value;
+  return "ok" in v && "status" in v && "path" in v && "timestamp" in v;
 }
 
 @Injectable()
-export class TransformResponseInterceptor<T> implements NestInterceptor<T, ApiResponse<T>> {
+export class TransformResponseInterceptor<T = any> implements NestInterceptor<T, ApiResponse<T>> {
   private readonly logger = new Logger(TransformResponseInterceptor.name);
+
   intercept(context: ExecutionContext, next: CallHandler): Observable<ApiResponse<T>> {
-    const ctx = context.switchToHttp();
-    const request = ctx.getRequest<Request>();
-    const { method, url } = request;
+    const httpCtx = context.switchToHttp();
+    const req = httpCtx.getRequest<Request>();
+    const res = httpCtx.getResponse<Response>();
+    const { method, url } = req;
     const startedAt = Date.now();
 
     return next.handle().pipe(
-      map((data: T): ApiResponse<T> => {
-        // If the data already conforms to our API response structure, we don't need to modify it
-        if (
-          data &&
-          typeof data === "object" &&
-          "success" in data &&
-          "data" in data &&
-          "path" in data &&
-          "timestamp" in data
-        ) {
-          return data as ApiResponse<T>;
+      map((data: unknown): ApiResponse<T> => {
+        if (isApiResponse<T>(data)) {
+          return data;
         }
 
-        return {
-          success: true,
-          data,
+        const status = res.statusCode || 200;
+
+        const wrapped: ApiSuccessResponse<T> = {
+          ok: true,
+          status,
+          data: data as T,
           path: url,
           timestamp: new Date().toISOString(),
         };
+
+        return wrapped;
       }),
       tap(() => {
         const duration = Date.now() - startedAt;

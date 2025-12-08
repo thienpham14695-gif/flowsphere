@@ -1,7 +1,11 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "@/infrastructure/prisma/prisma.service";
 import type { AuthUser } from "@/core/types/request-with-auth";
-import { MeResponseSchema, type MeResponseDto, type WorkspaceSummaryDto } from "@acme/shared";
+import {
+  MeResponseSchema,
+  type MeResponseDto,
+  type WorkspaceSummaryResponseDto,
+} from "@acme/shared";
 
 @Injectable()
 export class AuthService {
@@ -31,7 +35,7 @@ export class AuthService {
   private buildMeResponse(
     user: AuthUser,
     memberships: Array<{
-      role: WorkspaceSummaryDto["role"];
+      role: WorkspaceSummaryResponseDto["role"];
       workspace: {
         id: string;
         name: string;
@@ -39,7 +43,7 @@ export class AuthService {
       };
     }>,
   ): MeResponseDto {
-    const workspaces: WorkspaceSummaryDto[] = memberships.map((m) => ({
+    const workspaces: WorkspaceSummaryResponseDto[] = memberships.map((m) => ({
       id: m.workspace.id,
       name: m.workspace.name,
       slug: m.workspace.slug,

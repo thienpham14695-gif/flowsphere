@@ -30,7 +30,9 @@ export class ClerkStrategy extends PassportStrategy(Strategy, "clerk") {
     const token = authHeader.toString().slice("Bearer ".length).trim();
 
     const secretKey = this.configService.get<string>("CLERK_SECRET_KEY");
-    this.logger.error("CLERK_SECRET_KEY is not configured");
+    if (!secretKey) {
+      this.logger.error("CLERK_SECRET_KEY is not configured");
+    }
 
     try {
       const { sub: clerkUserId } = await verifyToken(token, {

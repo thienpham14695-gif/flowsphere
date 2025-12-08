@@ -22,7 +22,7 @@ const WorkspaceLayout = async ({
 
   const workspace = me.workspaces.find((w) => w.slug === workspaceSlug);
   if (!workspace) {
-    throw new Error('Workspace not found');
+    throw new Error("Workspace not found");
   }
 
   return (
