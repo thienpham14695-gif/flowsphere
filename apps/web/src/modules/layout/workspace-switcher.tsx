@@ -17,7 +17,6 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import type { MeResponseDto } from "@acme/shared";
-import { Button } from "components/ui/button";
 
 interface Workspace {
   name: string;

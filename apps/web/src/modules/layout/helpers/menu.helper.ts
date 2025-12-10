@@ -1,21 +1,11 @@
 import { WorkspaceRole, type MeResponseDto } from "@acme/shared";
-import { navMainMenu } from "@/modules/layout/nav-menu";
+import { FeatureKey, NavContext, NavItem, ResolvedNavItem } from "@/modules/layout/nav-menu";
 
-export const filterMenuByRole = (
-  menuItems: (typeof navMainMenu)[number][],
-  userRole: WorkspaceRole
-) => {
-  return menuItems
-    .filter((item) => item.roles.includes(userRole))
-    .map((item) => {
-      const { roles: _roles, ...rest } = item;
-      return {
-        ...rest,
-        items: item.items
-          ? item.items.filter((subItem) => subItem.roles.includes(userRole))
-          : undefined,
-      };
-    });
+type BuildNavMenuParams = {
+  menu: NavItem[];
+  userRole: WorkspaceRole;
+  workspaceSlug: string;
+  enabledFeatures?: FeatureKey[];
 };
 
 export const formatWorkspaceData = (me: MeResponseDto) => {
@@ -32,3 +22,50 @@ export const formatUserData = (me: MeResponseDto) => {
     avatar: me.user.avatarUrl || "",
   };
 };
+
+export function buildNavMenu({
+  menu,
+  userRole,
+  workspaceSlug,
+  enabledFeatures,
+}: BuildNavMenuParams): ResolvedNavItem[] {
+  const hasFeature = (item: NavItem): boolean => {
+    if (!item.featureKey) return true;
+    if (!enabledFeatures) return true;
+    return enabledFeatures.includes(item.featureKey);
+  };
+
+  const ctx: NavContext = { workspaceSlug };
+
+  const mapItem = (item: NavItem): ResolvedNavItem | null => {
+    if (!item.roles.includes(userRole)) return null;
+    if (!hasFeature(item)) return null;
+
+    const { items, href, ...rest } = item;
+
+    if (items && items.length > 0) {
+      const children = items
+        .map(mapItem)
+        .filter((child): child is ResolvedNavItem => child !== null);
+
+      if (children.length === 0) return null;
+
+      const resolvedHref = href?.(ctx) ?? children[0]?.href ?? `/${workspaceSlug}`;
+
+      return {
+        ...rest,
+        href: resolvedHref,
+        items: children,
+      };
+    }
+
+    if (!href) return null;
+
+    return {
+      ...rest,
+      href: href(ctx),
+    };
+  };
+
+  return menu.map(mapItem).filter((item): item is ResolvedNavItem => item !== null);
+}

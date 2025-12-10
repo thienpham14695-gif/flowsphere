@@ -6,6 +6,7 @@ const AppLayout = async ({ children }: { children: React.ReactNode }) => {
   if (me && !me.hasCompletedOnboarding) {
     redirect("/onboarding");
   }
+
   return <>{children}</>;
 };
 
