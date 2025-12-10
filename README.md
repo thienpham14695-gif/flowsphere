@@ -30,46 +30,46 @@ FlowSphere is a complete Kanban project management solution designed for modern 
 
 ### Frontend (Next.js)
 
-| Technology | Version | Purpose |
-|---|---|---|
-| **Next.js** | 16.0.5 | React framework with SSR/SSG |
-| **React** | 19.2.0 | UI library |
-| **TypeScript** | 5.7+ | Type-safe development |
-| **Tailwind CSS** | 4.0 | Utility-first styling |
-| **Shadcn/ui** | Latest | Reusable UI components |
-| **Radix UI** | Latest | Low-level headless components |
-| **React Hook Form** | 7.66 | Form state management |
-| **Zod** | 4.1 | Schema validation |
-| **TanStack Query** | 4.42 | Server state management |
-| **Framer Motion** | 12.23 | Smooth animations |
-| **Clerk** | 6.35 | Authentication & user management |
-| **Lucide React** | 0.555 | SVG icons |
-| **React Day Picker** | 9.11 | Date picker component |
-| **Sonner** | 2.0 | Toast notifications |
+| Technology           | Version | Purpose                          |
+| -------------------- | ------- | -------------------------------- |
+| **Next.js**          | 16.0.5  | React framework with SSR/SSG     |
+| **React**            | 19.2.0  | UI library                       |
+| **TypeScript**       | 5.7+    | Type-safe development            |
+| **Tailwind CSS**     | 4.0     | Utility-first styling            |
+| **Shadcn/ui**        | Latest  | Reusable UI components           |
+| **Radix UI**         | Latest  | Low-level headless components    |
+| **React Hook Form**  | 7.66    | Form state management            |
+| **Zod**              | 4.1     | Schema validation                |
+| **TanStack Query**   | 4.42    | Server state management          |
+| **Framer Motion**    | 12.23   | Smooth animations                |
+| **Clerk**            | 6.35    | Authentication & user management |
+| **Lucide React**     | 0.555   | SVG icons                        |
+| **React Day Picker** | 9.11    | Date picker component            |
+| **Sonner**           | 2.0     | Toast notifications              |
 
 ### Backend (NestJS)
 
-| Technology | Version | Purpose |
-|---|---|---|
-| **NestJS** | 11.0.1 | Progressive Node.js framework |
-| **TypeScript** | 5.7+ | Type-safe backend |
-| **Prisma** | 7.0.1 | Modern ORM |
-| **PostgreSQL** | 15+ | Relational database |
-| **Clerk** | 2.24 | Authentication & user management |
-| **Passport.js** | Custom | Custom auth strategy |
-| **Zod** | 4.1 | Input validation |
-| **Jest** | 30.0.0 | Testing framework |
-| **Supertest** | 7.0 | HTTP integration tests |
+| Technology      | Version | Purpose                          |
+| --------------- | ------- | -------------------------------- |
+| **NestJS**      | 11.0.1  | Progressive Node.js framework    |
+| **TypeScript**  | 5.7+    | Type-safe backend                |
+| **Prisma**      | 7.0.1   | Modern ORM                       |
+| **PostgreSQL**  | 15+     | Relational database              |
+| **Clerk**       | 2.24    | Authentication & user management |
+| **Passport.js** | Custom  | Custom auth strategy             |
+| **Zod**         | 4.1     | Input validation                 |
+| **Jest**        | 30.0.0  | Testing framework                |
+| **Supertest**   | 7.0     | HTTP integration tests           |
 
 ### Monorepo & DevTools
 
-| Technology | Version | Purpose |
-|---|---|---|
-| **Turbo** | 2.0.0 | Build system and orchestration |
-| **pnpm** | 10.23.0 | Fast package manager |
-| **ESLint** | 9.x | Code linting |
-| **Prettier** | 3.7+ | Code formatting |
-| **Docker** | Latest | Containerization |
+| Technology   | Version | Purpose                        |
+| ------------ | ------- | ------------------------------ |
+| **Turbo**    | 2.0.0   | Build system and orchestration |
+| **pnpm**     | 10.23.0 | Fast package manager           |
+| **ESLint**   | 9.x     | Code linting                   |
+| **Prettier** | 3.7+    | Code formatting                |
+| **Docker**   | Latest  | Containerization               |
 
 ---
 
@@ -131,7 +131,7 @@ flow-sphere/
 
 ### Prerequisites
 
-- **Node.js**: v20+ 
+- **Node.js**: v20+
 - **pnpm**: v10.23.0+
 - **PostgreSQL**: v15+
 - **Docker** (optional): For running PostgreSQL locally
@@ -139,12 +139,14 @@ flow-sphere/
 ### Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone https://github.com/thienpham14695/flow-sphere.git
 cd flow-sphere
 ```
 
 2. **Install dependencies**
+
 ```bash
 pnpm install
 ```
@@ -152,6 +154,7 @@ pnpm install
 3. **Set up environment variables**
 
 Create `.env.development` file at root:
+
 ```env
 # Database
 DATABASE_URL="postgresql://user:password@localhost:5432/flow_sphere"
@@ -168,6 +171,7 @@ API_PORT=3001
 ```
 
 4. **Set up database**
+
 ```bash
 # Start PostgreSQL with Docker
 docker-compose up -d
@@ -179,6 +183,7 @@ pnpm prisma generate
 ```
 
 5. **Start development server**
+
 ```bash
 # Run all apps in parallel
 pnpm dev
@@ -194,6 +199,7 @@ pnpm dev
 ### Frontend (Next.js)
 
 **Folder Structure:**
+
 - `app/` - Next.js app router, pages, and layouts
 - `components/` - Reusable React components
 - `modules/` - Feature-specific modules (auth, workspace, etc.)
@@ -202,6 +208,7 @@ pnpm dev
 - `styles/` - Global styles and CSS modules
 
 **Development Commands:**
+
 ```bash
 pnpm dev          # Start dev server on port 3000
 pnpm build        # Build for production
@@ -212,6 +219,7 @@ pnpm start        # Start production server
 ### Backend (NestJS)
 
 **Architecture Pattern:**
+
 - **Controllers** - HTTP routes and input validation
 - **Services** - Business logic
 - **Modules** - Feature encapsulation
@@ -221,6 +229,7 @@ pnpm start        # Start production server
 - **Interceptors** - Response transformation
 
 **Development Commands:**
+
 ```bash
 pnpm dev          # Start dev server with hot reload
 pnpm build        # Compile to dist/
@@ -231,6 +240,7 @@ pnpm lint         # Run ESLint
 ```
 
 **Main API Endpoints:**
+
 ```
 POST   /auth/callback              - Clerk webhook callback
 GET    /workspace                  - List user workspaces
@@ -248,36 +258,43 @@ POST   /workspace/:id/projects     - Create new project
 ### Core Entities
 
 **User**
+
 - System users integrated with Clerk
 - Fields: id, email, name, avatarUrl, defaultWorkspaceId, lastProjectId
 - Relations: workspaces, memberships, tasks, comments
 
 **Workspace**
+
 - Organization/workspace container
 - Fields: id, name, slug (unique), ownerId, createdAt, updatedAt
 - Relations: owner, members, projects, boards, tasks
 
 **WorkspaceMember**
+
 - Workspace membership with roles
 - Roles: OWNER, ADMIN, MEMBER, VIEWER
 - Enables granular access control
 
 **Project**
+
 - Container for boards and tasks within a workspace
 - Fields: id, name, key (unique), description, isArchived
 - Relations: workspace, boards, tasks
 
 **Board**
+
 - Kanban board within a project
 - Fields: id, name, isDefault, createdAt, updatedAt
 - Relations: project, columns
 
 **Column**
+
 - Task columns/swimlanes in a board
 - Fields: id, name, position
 - Supports custom ordering
 
 **Task**
+
 - Individual task/card in a column
 - Fields: title, description, status, priority, assigneeId, dueDate, completedAt
 - Status: TODO, IN_PROGRESS, REVIEW, DONE
@@ -285,21 +302,25 @@ POST   /workspace/:id/projects     - Create new project
 - Relations: assignee, creator, comments, activities
 
 **Comment**
+
 - Task comments for collaboration
 - Fields: id, content, authorId, createdAt, updatedAt
 - Enables threaded discussions
 
 **ActivityLog**
+
 - Audit trail of all changes
 - Types: TASK_CREATED, TASK_UPDATED, TASK_MOVED, etc.
 - Stores metadata for detailed tracking
 
 **Notification**
+
 - User notifications
 - Types: TASK_ASSIGNED, TASK_UPDATED, TASK_COMMENTED, WORKSPACE_INVITATION
 - Status: UNREAD, READ
 
 **Invitation**
+
 - Workspace invitations
 - Status: PENDING, ACCEPTED, REJECTED, EXPIRED
 - Includes expiration and token-based verification
@@ -309,6 +330,7 @@ POST   /workspace/:id/projects     - Create new project
 ## 🔐 Authentication & Authorization
 
 ### Authentication Flow
+
 1. User enters the application
 2. Clerk handles signup/signin
 3. Backend validates Clerk JWT
@@ -316,22 +338,24 @@ POST   /workspace/:id/projects     - Create new project
 
 ### Workspace Roles (RBAC)
 
-| Role | Permissions |
-|---|---|
-| **OWNER** | Full control of workspace, manage billing |
-| **ADMIN** | Manage members, projects, boards |
-| **MEMBER** | Create and edit tasks, comment |
-| **VIEWER** | Read-only access |
+| Role       | Permissions                               |
+| ---------- | ----------------------------------------- |
+| **OWNER**  | Full control of workspace, manage billing |
+| **ADMIN**  | Manage members, projects, boards          |
+| **MEMBER** | Create and edit tasks, comment            |
+| **VIEWER** | Read-only access                          |
 
 ### Security Features
 
 **Guards & Decorators:**
+
 - `@Public()` - Mark routes as public
 - `ClerkAuthGuard` - JWT validation
 - `WorkspaceAccessGuard` - Workspace membership check
 - `@WorkspaceRole()` - Role-based access
 
 **Validation:**
+
 - Zod schema validation on all inputs
 - Type-safe DTOs
 - CORS protection
@@ -341,6 +365,7 @@ POST   /workspace/:id/projects     - Create new project
 ## 🧪 Testing
 
 ### Frontend Tests
+
 ```bash
 # Unit tests with Jest/Vitest
 pnpm test
@@ -353,6 +378,7 @@ pnpm test --coverage
 ```
 
 ### Backend Tests
+
 ```bash
 # Unit tests (Jest)
 pnpm test
@@ -409,6 +435,7 @@ docker-compose down -v
 ```
 
 **Services:**
+
 - **PostgreSQL 15** - Database
   - Port: 5432
   - Database: flow_sphere
@@ -454,42 +481,49 @@ CLERK_PUBLISHABLE_KEY=pk_test_xxxx
 ## 🎯 Future Roadmap
 
 ### Phase 1: Real-time Collaboration
+
 - [ ] WebSocket integration for live updates
 - [ ] Real-time cursor tracking
 - [ ] Collaborative editing
 - [ ] Activity streams
 
 ### Phase 2: Advanced Features
+
 - [ ] Drag & drop improvements
 - [ ] File attachments
 - [ ] Custom fields
 - [ ] Templates
 
 ### Phase 3: Analytics & Reporting
+
 - [ ] Burndown charts
 - [ ] Velocity metrics
 - [ ] Team productivity reports
 - [ ] Time tracking
 
 ### Phase 4: Integrations
+
 - [ ] GitHub/GitLab sync
 - [ ] Slack notifications
 - [ ] Google Drive integration
 - [ ] Jira API compatibility
 
 ### Phase 5: Automation
+
 - [ ] Custom workflow automation
 - [ ] Webhooks
 - [ ] Event-triggered actions
 - [ ] Template workflows
 
 ### Phase 6: Mobile Experience
+
 - [ ] React Native mobile app
 - [ ] Offline synchronization
 - [ ] Push notifications
 - [ ] Biometric auth
 
 ### Phase 7: AI-Powered Features
+
 - [ ] AI task suggestions
 - [ ] Automatic summarization
 - [ ] Smart scheduling
@@ -502,22 +536,26 @@ CLERK_PUBLISHABLE_KEY=pk_test_xxxx
 Contributions are welcome! Please follow these steps:
 
 1. **Fork the repository**
+
 ```bash
 git clone https://github.com/YOUR_USERNAME/flow-sphere.git
 cd flow-sphere
 ```
 
 2. **Create a feature branch**
+
 ```bash
 git checkout -b feature/amazing-feature
 ```
 
 3. **Make your changes and commit**
+
 ```bash
 git commit -m 'Add amazing feature'
 ```
 
 4. **Push to your branch**
+
 ```bash
 git push origin feature/amazing-feature
 ```
@@ -535,6 +573,7 @@ git push origin feature/amazing-feature
 - **Clean Code** - Readable and maintainable code
 
 **Before submitting a PR:**
+
 ```bash
 pnpm lint      # Check for linting issues
 pnpm test      # Run all tests
@@ -552,18 +591,21 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 👨‍💻 Author
 
 **Thien Pham**
+
 - GitHub: [@thienpham14695](https://github.com/thienpham14695)
-- Email: your-email@example.com
+- Email: thienpham14695@gmail.com
 
 ---
 
 ## 🆘 Support & Community
 
 ### Report Issues
+
 - [GitHub Issues](https://github.com/thienpham14695/flow-sphere/issues)
 - [GitHub Discussions](https://github.com/thienpham14695/flow-sphere/discussions)
 
 ### Resources
+
 - [NestJS Documentation](https://docs.nestjs.com)
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Prisma Documentation](https://www.prisma.io/docs/)
