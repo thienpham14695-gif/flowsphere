@@ -21,7 +21,6 @@ import AnimationContainer from "../global/animation-container";
 
 const Navbar = () => {
   const { user } = useClerk();
-
   const [scroll, setScroll] = useState(false);
 
   const handleScroll = () => {
@@ -43,16 +42,14 @@ const Navbar = () => {
     <header
       className={cn(
         "sticky top-0 inset-x-0 h-14 w-full border-b border-transparent z-[99999] select-none",
-        scroll && "border-background/80 bg-background/40 backdrop-blur-md"
+        scroll && "border-background/80 bg-background/40 backdrop-blur-md",
       )}
     >
       <AnimationContainer reverse delay={0.1} className="size-full">
         <MaxWidthWrapper className="flex items-center justify-between">
           <div className="flex items-center space-x-12">
             <Link href="/#home">
-              <span className="text-lg font-bold font-heading !leading-none">
-                FLowSphere
-              </span>
+              <span className="text-lg font-bold font-heading !leading-none">FLowSphere</span>
             </Link>
 
             <NavigationMenu className="hidden lg:flex">
@@ -61,32 +58,25 @@ const Navbar = () => {
                   <NavigationMenuItem key={link.title}>
                     {link.menu ? (
                       <>
-                        <NavigationMenuTrigger>
-                          {link.title}
-                        </NavigationMenuTrigger>
+                        <NavigationMenuTrigger>{link.title}</NavigationMenuTrigger>
                         <NavigationMenuContent>
                           <ul
                             className={cn(
                               "grid gap-1 p-4 md:w-[400px] lg:w-[500px] rounded-xl",
                               link.title === "Features"
                                 ? "lg:grid-cols-[.75fr_1fr]"
-                                : "lg:grid-cols-2"
+                                : "lg:grid-cols-2",
                             )}
                           >
                             {link.title === "Features" && (
                               <li className="row-span-4 pr-2 relative rounded-lg overflow-hidden">
                                 <div className="absolute inset-0 !z-10 h-full w-[calc(100%-10px)] bg-[linear-gradient(to_right,rgb(38,38,38,0.5)_1px,transparent_1px),linear-gradient(to_bottom,rgb(38,38,38,0.5)_1px,transparent_1px)] bg-[size:1rem_1rem]"></div>
-                                <NavigationMenuLink
-                                  asChild
-                                  className="z-20 relative"
-                                >
+                                <NavigationMenuLink asChild className="z-20 relative">
                                   <Link
                                     href="/"
                                     className="flex h-full w-full select-none flex-col justify-end rounded-lg bg-gradient-to-b from-muted/50 to-muted p-4 no-underline outline-none focus:shadow-md"
                                   >
-                                    <h6 className="mb-2 mt-4 text-lg font-medium">
-                                      All Features
-                                    </h6>
+                                    <h6 className="mb-2 mt-4 text-lg font-medium">All Features</h6>
                                     <p className="text-sm leading-tight text-muted-foreground">
                                       Manage links, track performance, and more.
                                     </p>
@@ -109,10 +99,7 @@ const Navbar = () => {
                       </>
                     ) : (
                       <NavigationMenuLink asChild>
-                        <Link
-                          href={link.href}
-                          className={navigationMenuTriggerStyle()}
-                        >
+                        <Link href={link.href} className={navigationMenuTriggerStyle()}>
                           {link.title}
                         </Link>
                       </NavigationMenuLink>
@@ -138,10 +125,7 @@ const Navbar = () => {
                 >
                   Sign In
                 </Link>
-                <Link
-                  href="/auth/sign-up"
-                  className={buttonVariants({ size: "sm" })}
-                >
+                <Link href="/auth/sign-up" className={buttonVariants({ size: "sm" })}>
                   Get Started
                   <ZapIcon className="size-3.5 ml-1.5 text-orange-500 fill-orange-500" />
                 </Link>
@@ -168,7 +152,7 @@ const ListItem = React.forwardRef<
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-lg p-3 leading-none no-underline outline-none transition-all duration-100 ease-out hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className
+            className,
           )}
           {...props}
         >

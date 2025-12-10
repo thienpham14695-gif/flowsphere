@@ -31,21 +31,13 @@ type OnboardingStep = "welcome" | "workspace" | "project" | "complete";
 interface WorkspaceFormValues {
   name: string;
   description: string;
+  slug: string;
 }
 
 interface ProjectFormValues {
   name: string;
   description: string;
 }
-
-const generateSlug = (text: string): string => {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^\w\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
-};
 
 export const OnboardingHub = () => {
   const router = useRouter();
@@ -65,10 +57,9 @@ export const OnboardingHub = () => {
     }
 
     try {
-      const workspaceSlug = generateSlug(workspaceData.name);
       const res = await completeOnboarding({
         workspaceName: workspaceData.name,
-        workspaceSlug,
+        workspaceSlug: workspaceData.slug,
         projectName: values.name,
         projectDescription: values.description,
       });
@@ -121,9 +112,6 @@ export const OnboardingHub = () => {
         >
           <ProjectForm
             workspaceName={workspaceData?.name}
-            workspaceSlug={
-              workspaceData?.name ? generateSlug(workspaceData.name) : undefined
-            }
             onSubmit={handleProjectSubmit}
             onBack={() => setCurrentStep("workspace")}
           />

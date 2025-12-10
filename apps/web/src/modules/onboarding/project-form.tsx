@@ -45,14 +45,12 @@ type ProjectFormValues = z.infer<typeof projectSchema>;
 
 interface ProjectFormProps {
   workspaceName?: string;
-  workspaceSlug?: string;
   onSubmit: (values: ProjectFormValues) => Promise<void>;
   onBack: () => void;
 }
 
 export const ProjectForm = ({
   workspaceName,
-  workspaceSlug,
   onSubmit,
   onBack,
 }: ProjectFormProps) => {

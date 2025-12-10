@@ -3,6 +3,7 @@ import { PrismaService } from "@/infrastructure/prisma/prisma.service";
 import { WorkspaceRole } from "@acme/prisma";
 import {
   type CreateWorkspaceDto,
+  generateSlug,
   type InviteMemberDto,
   UpdateWorkspaceDto,
   type WorkspaceDetailResponseDto,
@@ -60,13 +61,8 @@ export class WorkspaceService {
   ): Promise<WorkspaceDetailResponseDto> {
     const { id: userId, defaultWorkspaceId } = user;
     const { name } = input;
-    const baseSlug = name
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)+/g, "");
 
-    const slug = `${baseSlug}-${Math.floor(Math.random() * 1_0000)}`;
+    const slug = generateSlug(name);
 
     const workspace = await this.prismaService.$transaction(async (tx) => {
       const ws = await tx.workspace.create({

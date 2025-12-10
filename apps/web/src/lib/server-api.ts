@@ -1,13 +1,12 @@
-// apps/web/lib/serverApi.ts
 import { auth } from "@clerk/nextjs/server";
 import type { ApiResponse, ApiErrorResponse } from "@acme/shared";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL!;
 
-export async function serverApiFetch<T>(
+export const serverApiFetch = async <T>(
   path: string,
   init: RequestInit = {},
-): Promise<ApiResponse<T>> {
+): Promise<ApiResponse<T>> => {
   const { userId, getToken } = await auth();
 
   if (!userId) {
@@ -89,4 +88,4 @@ export async function serverApiFetch<T>(
       },
     };
   }
-}
+};

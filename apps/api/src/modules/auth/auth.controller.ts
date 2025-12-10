@@ -14,6 +14,7 @@ export class AuthController {
 
   @Get("me")
   async getMe(@CurrentUser() user: AuthUser): Promise<MeResponseDto> {
+    console.log("get me");
     if (!user) {
       throw new UnauthorizedException("No user found");
     }

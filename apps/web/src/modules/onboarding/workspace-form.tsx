@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Building2, ArrowRight, LoaderIcon } from "lucide-react";
+import { generateSlug } from "@acme/shared";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -18,33 +19,26 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardDescription,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription, CardTitle } from "@/components/ui/card";
 
 const workspaceSchema = z.object({
   name: z
     .string()
     .min(1, "Workspace name is required")
     .max(100, "Name must be less than 100 characters"),
-  description: z
-    .string()
-    .max(500, "Description must be less than 500 characters"),
+  description: z.string().max(500, "Description must be less than 500 characters"),
 });
 
 type WorkspaceFormValues = z.infer<typeof workspaceSchema>;
 
 interface WorkspaceFormProps {
-  onSubmit: (values: WorkspaceFormValues) => void;
+  onSubmit: (values: WorkspaceFormValues & { slug: string }) => void;
   onBack: () => void;
 }
 
 export const WorkspaceForm = ({ onSubmit, onBack }: WorkspaceFormProps) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [slug, setSlug] = useState("");
 
   const form = useForm<WorkspaceFormValues>({
     resolver: zodResolver(workspaceSchema),
@@ -54,11 +48,22 @@ export const WorkspaceForm = ({ onSubmit, onBack }: WorkspaceFormProps) => {
     },
   });
 
+  useEffect(() => {
+    const subscription = form.watch((values) => {
+      if (values.name) {
+        setSlug(generateSlug(values.name));
+      } else {
+        setSlug("");
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [form]);
+
   const handleSubmit = async (values: WorkspaceFormValues) => {
     try {
       setIsLoading(true);
       await new Promise((resolve) => setTimeout(resolve, 800));
-      onSubmit(values);
+      onSubmit({ ...values, slug });
       toast.success("Workspace created! Now set up your first project.");
     } catch {
       toast.error("Failed to create workspace. Please try again.");
@@ -85,16 +90,12 @@ export const WorkspaceForm = ({ onSubmit, onBack }: WorkspaceFormProps) => {
 
       <CardContent className="space-y-6">
         <p className="text-sm text-muted-foreground">
-          A workspace is the top-level container for your teams, projects, and
-          boards. You can create multiple workspaces for different organizations
-          or purposes.
+          A workspace is the top-level container for your teams, projects, and boards. You can
+          create multiple workspaces for different organizations or purposes.
         </p>
 
         <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(handleSubmit)}
-            className="space-y-6"
-          >
+          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
             <FormField
               control={form.control}
               name="name"
@@ -112,6 +113,11 @@ export const WorkspaceForm = ({ onSubmit, onBack }: WorkspaceFormProps) => {
                   <FormDescription>
                     Choose a name that represents your organization or team
                   </FormDescription>
+                  {slug && (
+                    <p className="text-xs text-muted-foreground mt-2">
+                      Slug: <span className="font-mono text-foreground">{slug}</span>
+                    </p>
+                  )}
                   <FormMessage />
                 </FormItem>
               )}
@@ -139,12 +145,7 @@ export const WorkspaceForm = ({ onSubmit, onBack }: WorkspaceFormProps) => {
             />
 
             <div className="flex gap-3 pt-4">
-              <Button
-                type="submit"
-                disabled={isLoading}
-                className="flex-1"
-                size="lg"
-              >
+              <Button type="submit" disabled={isLoading} className="flex-1" size="lg">
                 {isLoading ? (
                   <>
                     <LoaderIcon className="w-4 h-4 mr-2 animate-spin" />

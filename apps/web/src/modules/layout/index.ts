@@ -1,2 +1,4 @@
-export * from "./app-nav-bar";
-export * from "./app-side-bar";
+export * from "./app-sidebar";
+export * from "./nav-main";
+export * from "./workspace-switcher";
+export * from "./nav-user";

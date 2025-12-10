@@ -18,3 +18,4 @@ __exportStar(require("./me.dto"), exports);
 __exportStar(require("./onboarding.dto"), exports);
 __exportStar(require("./workspace.dto"), exports);
 __exportStar(require("./api.response"), exports);
+__exportStar(require("./slug"), exports);

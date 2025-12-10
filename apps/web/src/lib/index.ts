@@ -1,2 +1,2 @@
-export * from "./serverApi";
-export * from "./fetchMe";
+export * from "./server-api";
+export * from "./fetch-me";

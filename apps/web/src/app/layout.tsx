@@ -21,7 +21,7 @@ export default function RootLayout({
         className={cn(
           "min-h-screen bg-background text-foreground antialiased !font-default overflow-x-hidden",
           aeonik.variable,
-          inter.variable
+          inter.variable,
         )}
       >
         <NextTopLoader color="rgb(168 85 247)" showSpinner={false} />

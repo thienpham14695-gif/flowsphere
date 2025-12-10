@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 
 const AppLayout = async ({ children }: { children: React.ReactNode }) => {
   const me = await fetchMe();
-
   if (me && !me.hasCompletedOnboarding) {
     redirect("/onboarding");
   }

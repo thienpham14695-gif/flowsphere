@@ -1,5 +1,6 @@
 import { PrismaService } from "@/infrastructure/prisma/prisma.service";
 import type { CompleteOnboardingDto, MeResponseDto } from "@acme/shared";
+import { generateSlug } from "@acme/shared";
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { AuthService } from "@/modules/auth/auth.service";
 import type { AuthUser } from "@/core/types/request-with-auth";
@@ -17,10 +18,12 @@ export class OnboardingService {
     await this.assertNotOnboarded(id);
 
     await this.prisma.$transaction(async (tx) => {
+      const slug = payload.workspaceSlug ?? generateSlug(payload.workspaceName);
+
       const workspace = await tx.workspace.create({
         data: {
           name: payload.workspaceName,
-          slug: payload.workspaceSlug.toLowerCase(),
+          slug,
           ownerId: id,
         },
       });
